@@ -10,12 +10,11 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: |
-          mkdir www && cp index.html www/
-          echo '{"name":"hollow","version":"1.0.0"}' > package.json
-          echo '{"appId":"com.aryvoid.hollow","appName":"Hollow","webDir":"www"}' > capacitor.config.json
-          npm install @capacitor/core@7.4.3 @capacitor/android@7.4.3 @capacitor/cli@7.4.3
+          unzip -o hollow-game.zip -d app
+          cd app
+          npm install
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: hollow-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: hollow-apk, path: app/android/app/build/outputs/apk/debug/app-debug.apk }
